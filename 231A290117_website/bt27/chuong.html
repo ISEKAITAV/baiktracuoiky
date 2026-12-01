@@ -1,0 +1,13 @@
+<!DOCTYPE html><html lang="vi"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Chương học phần</title><link rel="stylesheet" href="../style.css"></head><body>
+<div id="nav"></div><header><h1 id="ti"></h1></header><main id="m"></main>
+<script src="data.js"></script><script>document.getElementById('nav').innerHTML=NAV;
+var c=Number(new URLSearchParams(location.search).get('c'))||1;if(c<1||c>5)c=1;var C=CHAPTERS[c-1];
+document.title='Chương '+c+': '+C.t;
+document.getElementById('ti').textContent='Chương '+c+': '+C.t;
+function esc(s){return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')}
+var ex='<div class="card"><h2>Bài tập theo 4 mức</h2><p>Mỗi mức có 2 bài, kèm lời giải để đối chiếu sau khi tự làm.</p>';
+for(var lv=0;lv<4;lv++){ex+='<h3><span class="lv l'+(lv+1)+'">'+LV[lv]+'</span></h3>';
+ for(var k=0;k<2;k++){var i=lv*2+k,e=C.ex[i];ex+='<p><b>Bài '+(i+1)+'.</b> '+e[0]+'</p><details><summary>Xem lời giải</summary><pre>'+esc(e[1])+'</pre></details>'}}
+ex+='</div>';
+var nav='<div class="card center">'+(c>1?'<a href="chuong.html?c='+(c-1)+'"><button class="gray">&laquo; Chương '+(c-1)+'</button></a>':'')+'<a href="thuchanh.html"><button>Làm bài thực hành</button></a>'+(c<5?'<a href="chuong.html?c='+(c+1)+'"><button class="gray">Chương '+(c+1)+' &raquo;</button></a>':'')+'</div>';
+document.getElementById('m').innerHTML='<div class="card theory"><h2>Lý thuyết</h2>'+C.th+'</div>'+ex+nav;</script></body></html>
